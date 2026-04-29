@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Make `dark:` opt-in (class-based) so prefers-color-scheme: dark
+   never triggers it. The app is white-only by design. */
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light only;
+  --background: #fafafa;
+  --foreground: #18181b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Restore cursor-pointer on interactive elements (Tailwind v4 dropped this). */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+}
